@@ -42,6 +42,9 @@ You have to pass image ids(Based on your keyword) and MSCOCO annotations 2017 fi
 Output of the program will be annotations file based on image id provided in input.(Initial part of output file you need to copy from MSCOCO annotations file( Info part from MSCOCO annotations file)
 
 
+Both the above programs can be run for Validation Image Ids as well.
+
+
 
 
 
