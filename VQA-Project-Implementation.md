@@ -75,6 +75,25 @@ It generates 2 files qa_data_file and vocab_file.
 
 ## Feature Extraction:
 
+We have to download pretrained Models first and  Unzip the downloaded files and create the directory Data/CNNModels
+and save both models there.
+
+Download Link for VGG16 weights: Download # **Model weights - vgg16_weights.npz** file.
+
+http://www.cs.toronto.edu/~frossard/post/vgg16/
+
+Download link for Resnet Model:
+
+http://download.tensorflow.org/models/resnet_v2_152_2017_04_14.tar.gz
+
+Your Directory should Look like this:
+
+![](https://github.com/priyankag110/Convolutional-VQA/blob/master/Images/Models.PNG)
+
+
+
+
+
 Code at: 
 https://github.com/priyankag110/Convolutional-VQA/blob/master/extract_conv_features.py
 
