@@ -76,13 +76,7 @@ It generates 2 files qa_data_file and vocab_file.
 ## Feature Extraction:
 
 Code at: 
-To run the code use following command:
-
 https://github.com/priyankag110/Convolutional-VQA/blob/master/extract_conv_features.py
-
-```
-python extract_conv_features.py --feature_layer="block4"
-```
 
 For Feature extraction we have following 3 pretrained CNN Models.
 
@@ -90,7 +84,86 @@ For Feature extraction we have following 3 pretrained CNN Models.
 2. VGG16 (POOL5 Layer -- Pooling Layer)
 3. Resnet Block 4
 
-As of now we are 
+As of now we are focusing on VGG16 Pool5 and Resent Block 4.
+
+To run the code use following command (for Block4 Resnet)
+
+```
+python extract_conv_features.py --feature_layer="block4"
+```
+
+For VGG16
+
+```
+python extract_conv_features.py --feature_layer="pool5"
+```
+
+Input to program is:
+
+1. Captions file: We need to create this file for our image ids. for my execution I created it manually or we need to make few chanages to code so it will take those image ids from text file rather than using captions file:
+
+Format of Captions file is
+
+```
+
+{"info": {
+    "description": "This is v1.0 of the captions for the inital 50,000 abstract scenes of the VQA dataset.",
+    "url": "http://visualqa.org",
+    "version": "1.0",
+    "year": 2015,
+    "contributor": "VQA Team",
+    "date_created": "2015-10-03 03:51:56"
+  },
+  "task_type": "Captioning",
+  "license": {
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "name": "Creative Commons Attribution 4.0 International License"
+  },
+  "data_type": "abstract_v002",
+  "data_subtype": "train2015",
+  "images": [
+    {
+      "url": "http://visualqa.org/data/abstract_v002/scene_img/img/0.png",
+      "file_name": "abstract_v002_train2015_000000000000.png",
+      "image_id": 144,
+      "width": 700,
+      "height": 400
+    },
+    {
+      "url": "http://visualqa.org/data/abstract_v002/scene_img/img/1.png",
+      "file_name": "abstract_v002_train2015_000000000001.png",
+      "image_id": 2342,
+      "width": 700,
+      "height": 400
+    },
+    {
+      "url": "http://visualqa.org/data/abstract_v002/scene_img/img/2.png",
+      "file_name": "abstract_v002_train2015_000000000002.png",
+      "image_id": 3389,
+      "width": 700,
+      "height": 400
+    }
+
+```
+
+**We are concerned only with Image Id part**: so you can make your own captions file based on above format:
+
+You also need to pass your training images as input to this program:
+
+This program basically checks your image ids from caption file and checks them into your Image folder and all those images are used for feature extraction.
+
+Output of this program:
+
+![](https://github.com/priyankag110/Convolutional-VQA/blob/master/Images/output%20of%20extract%20features.PNG)
+
+It creates following files depending upon which layer you are using for feature extraction in .h5 format.
+
+So now Image Features are extracted successfully.
+
+
+## Training and Evaluation Part:
+
+
 
 
 
